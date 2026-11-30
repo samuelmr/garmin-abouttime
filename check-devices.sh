@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export LC_ALL=C
 
 MANIFEST_FILE="${1:-manifest.xml}"
 
@@ -12,7 +13,7 @@ sdk_devices_file="$(mktemp)"
 manifest_devices_file="$(mktemp)"
 trap 'rm -f "$sdk_devices_file" "$manifest_devices_file"' EXIT
 
-LC_ALL=C ls -1 "${CIQ_HOME}../../Devices" \
+ls -1 "${CIQ_HOME}../../Devices" \
   | sed -e 's/\r$//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' \
   | sed '/^$/d' \
   | sort -u >"$sdk_devices_file"
@@ -21,7 +22,7 @@ perl -0777 -ne '
   while (/<iq:product\b[^>]*\bid="([^"]+)"/g) {
     print lc($1), "\n";
   }
-' "$MANIFEST_FILE" | LC_ALL=C sort -u >"$manifest_devices_file"
+' "$MANIFEST_FILE" | sort -u >"$manifest_devices_file"
 
 manifest_not_in_sdk="$(comm -23 "$manifest_devices_file" "$sdk_devices_file")"
 sdk_not_in_manifest="$(comm -13 "$manifest_devices_file" "$sdk_devices_file")"
