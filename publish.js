@@ -1,14 +1,17 @@
 // Publishes the built translations to the Connect IQ store.
 //
-//   node publish.js [--dry-run] [code...]   (no codes: all translations)
+//   node publish.js [--dry-run] [--delay <s>] [code...]   (no codes: all translations)
 //
-// --dry-run  opens each update page and fills it in, but does not submit.
+// --dry-run    opens each update page and fills it in, but does not submit.
+// --delay <s>  minimum seconds between two submissions (default: publishDelay
+//              in config.js, else 30).
 
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { parseArgs } from 'node:util'
 import puppeteer from 'puppeteer'
 import config from './config.js'
 import allTranslations from './translations.json' with { type: 'json' }
@@ -98,6 +101,8 @@ const messages = (page) => page.evaluate(() =>
   [...document.querySelectorAll('[role=alert], [role=status], [class*=error], [class*=success], [class*=alert], [class*=toast]')]
     .map((e) => e.innerText.trim()).filter(Boolean))
 
+let lastSubmit = 0 // for spacing submissions by delayMs
+
 // Returns true if the translation was published, false if it was skipped or failed.
 const publish = async (page, uuid, code, dryRun) => {
   const { version } = config
@@ -121,6 +126,12 @@ const publish = async (page, uuid, code, dryRun) => {
     return false
   }
 
+  const wait = lastSubmit + delayMs - Date.now()
+  if (wait > 0) {
+    console.log(`Waiting ${Math.ceil(wait / 1_000)} s before submitting ${code}…`)
+    await sleep(wait)
+  }
+  lastSubmit = Date.now()
   await submit.click()
   // After the upload the page shows the verified file's details ("Status: Verified")
   // or an error message.
@@ -141,9 +152,17 @@ const publish = async (page, uuid, code, dryRun) => {
   return false
 }
 
-const args = process.argv.slice(2)
-const dryRun = args.includes('--dry-run')
-const codes = args.filter((a) => !a.startsWith('--'))
+const { values: options, positionals: codes } = parseArgs({
+  allowPositionals: true,
+  options: {
+    'dry-run': { type: 'boolean', default: false },
+    delay: { type: 'string', default: String(config.publishDelay ?? 30) },
+  },
+})
+const dryRun = options['dry-run']
+const delayMs = Number(options.delay) * 1_000
+if (!(delayMs >= 0)) throw new Error(`--delay must be a number of seconds, got '${options.delay}'`)
+
 const translations = Object.entries(allTranslations)
   .filter(([, code]) => codes.length === 0 || codes.includes(code))
 
