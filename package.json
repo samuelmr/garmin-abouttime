@@ -1,4 +1,8 @@
 {
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "puppeteer": "latest"
   },

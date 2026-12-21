@@ -26,10 +26,10 @@
  * jungle and size folders of a new translation and refreshes the font filters
  * (the characters a font must contain) of all translations.
  */
-const fs = require('fs');
-const path = require('path');
-const readline = require('readline/promises');
-const { spawnSync } = require('child_process');
+import fs from 'node:fs';
+import path from 'node:path';
+import readline from 'node:readline/promises';
+import { spawnSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); if (i >= 0) { args.splice(i, 1); return true; } return false; };
@@ -37,9 +37,9 @@ const option = (name) => { const i = args.indexOf(name); if (i >= 0) { const v =
 const YES = flag('--yes');
 const DRY = flag('--dry-run');
 const NO_FILTER = flag('--no-filter');
-const ONLY = (option('--only') || '').split(',').filter(Boolean);
+const ONLY = (option('--only') ?? '').split(',').filter(Boolean);
 const CODE = option('--code');
-const ROOT = path.resolve(option('--dir') || __dirname);
+const ROOT = path.resolve(option('--dir') ?? import.meta.dirname);
 const source = args[0];
 
 const tty = process.stdout.isTTY;
@@ -59,7 +59,7 @@ async function readSheet(src) {
   const url = `https://docs.google.com/spreadsheets/d/${id[1]}/export?format=csv` + (gid ? `&gid=${gid[1]}` : '');
   let res;
   try { res = await fetch(url); } catch (e) { die('Could not fetch the sheet: ' + e.message); }
-  const type = res.headers.get('content-type') || '';
+  const type = res.headers.get('content-type') ?? '';
   if (!res.ok || !type.includes('csv')) {
     die(`Could not read the sheet (HTTP ${res.status}, ${type}). Is it shared so that anyone with the link can view it?`);
   }
@@ -84,8 +84,8 @@ function parseCsv(text) {
 
 // ---------------------------------------------------------------- xml
 
-const unescapeXml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-const escapeXml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const unescapeXml = (s) => s.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&apos;', "'").replaceAll('&amp;', '&');
+const escapeXml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const STRING_RE = /<string id="([^"]+)">([\s\S]*?)<\/string>/g;
 
 function readStrings(text) {
@@ -126,7 +126,7 @@ const show = (id, v) => (isMin(id) ? lines(v).map((l) => l || '·').join(dim(' |
 
 async function main() {
   const rows = parseCsv(await readSheet(source));
-  const code = (CODE || (rows[1] || [])[2] || '').trim().normalize('NFC');
+  const code = (CODE || rows[1]?.[2] || '').trim().normalize('NFC');
   if (!/^[\p{L}\p{N}]{2,5}$/u.test(code)) die(`Cell C2 should contain the language code, found: '${code}'`);
 
   const file = (dir, name) => path.join(ROOT, dir, name);
@@ -146,10 +146,10 @@ async function main() {
   // ids of the sheet (column B) -> value (C), minute strings = C, D, E joined by tabs
   const sheet = {};
   for (const r of rows.slice(2)) {
-    let id = (r[1] || '').trim();
+    let id = (r[1] ?? '').trim();
     if (id === 'Watch face name') id = 'AppName';
     if (!id || !(id in fromBase || /^hour(1[3-9]|2[0-3])$/.test(id))) continue;
-    const cells = (isMin(id) ? [r[2], r[3], r[4]] : [r[2]]).map((c) => (c || '').trim());
+    const cells = (isMin(id) ? [r[2], r[3], r[4]] : [r[2]]).map((c) => (c ?? '').trim());
     sheet[id] = isMin(id) ? (cells.some(Boolean) ? cells.join('\t') : '') : cells[0];
   }
 
@@ -170,7 +170,7 @@ async function main() {
   for (let h = 13; h <= 23; h++) {
     const id = 'hour' + h, copy = wanted['hour' + (h - 12)];
     if (sheetHasAfternoon) wanted[id] = sheet[id] || copy;
-    else if (isNew || !(id in old) || old[id].trim() === (old['hour' + (h - 12)] || '').trim()) wanted[id] = copy;
+    else if (isNew || !(id in old) || old[id].trim() === (old['hour' + (h - 12)] ?? '').trim()) wanted[id] = copy;
   }
 
   for (const id of Object.keys(wanted)) {
@@ -188,7 +188,7 @@ async function main() {
   const changes = [];
   for (const id of Object.keys(wanted)) {
     if (ONLY.length && !ONLY.includes(id)) continue;
-    if (id in old === false) changes.push({ id, old: null, new: wanted[id] });
+    if (!(id in old)) changes.push({ id, old: null, new: wanted[id] });
     else if (!same(id, old[id], wanted[id])) changes.push({ id, old: old[id], new: wanted[id] });
   }
 
@@ -246,11 +246,11 @@ async function main() {
 
 let lineIterator;
 async function ask(question) {
-  lineIterator = lineIterator || readline.createInterface({ input: process.stdin })[Symbol.asyncIterator]();
+  lineIterator ??= readline.createInterface({ input: process.stdin })[Symbol.asyncIterator]();
   process.stdout.write(question);
   const { value } = await lineIterator.next();     // works with piped input too
   if (value === undefined) process.stdout.write('\n');
-  return (value || '').trim().toLowerCase();
+  return (value ?? '').trim().toLowerCase();
 }
 async function confirm(question, def) {
   if (YES) return true;
@@ -258,4 +258,10 @@ async function confirm(question, def) {
   return a === '' ? def : a.startsWith('y');
 }
 
-main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+try {
+  await main();
+  process.exit(0);    // the readline interface would otherwise keep the process alive
+} catch (e) {
+  console.error(e);
+  process.exit(1);
+}

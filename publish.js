@@ -1,39 +1,46 @@
-const puppeteer = require('puppeteer')
-const { spawn } = require('child_process')
-const os = require('os')
-const path = require('path')
-const config = require('./config.js')
-const allTranslations = require('./translations.json')
+// Publishes the built translations to the Connect IQ store.
+//
+//   node publish.js [code...]   (no codes: all translations)
+
+import { spawn } from 'node:child_process'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
+import puppeteer from 'puppeteer'
+import config from './config.js'
+import allTranslations from './translations.json' with { type: 'json' }
 
 const PAGE_TIMEOUT_S = 120
+const LOGIN_PAGE = 'https://apps.garmin.com/login'
+
 // Use the real, installed Chrome (not Puppeteer's Chrome for Testing) with a
 // persistent profile, and attach over the DevTools port instead of launching
 // it through Puppeteer. This avoids the automation flags Cloudflare detects,
 // and keeps the Cloudflare clearance and Garmin login cookies between runs.
-const CHROME_PATH = config.chromePath || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const PROFILE_DIR = config.chromeProfile || path.join(os.homedir(), '.cache', 'abouttime-publish-chrome')
+const CHROME_PATH = config.chromePath ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const PROFILE_DIR = config.chromeProfile ?? join(homedir(), '.cache', 'abouttime-publish-chrome')
 const DEBUG_PORT = 9222
 
-async function startChrome() {
-  const chrome = spawn(CHROME_PATH, [
+const startChrome = async () => {
+  spawn(CHROME_PATH, [
     `--remote-debugging-port=${DEBUG_PORT}`,
     `--user-data-dir=${PROFILE_DIR}`, // Chrome 136+ refuses remote debugging on the default profile
     '--no-first-run',
     '--no-default-browser-check',
-  ], { stdio: 'ignore', detached: true })
-  chrome.unref()
+  ], { stdio: 'ignore', detached: true }).unref()
+
   for (let i = 0; i < 50; i++) {
     try {
       return await puppeteer.connect({ browserURL: `http://127.0.0.1:${DEBUG_PORT}`, defaultViewport: null })
     } catch {
-      await new Promise(r => setTimeout(r, 200))
+      await sleep(200)
     }
   }
   throw new Error('Could not connect to Chrome')
 }
 
 // If Cloudflare shows a challenge, give the user time to solve it by hand.
-async function waitForCloudflare(page) {
+const waitForCloudflare = async (page) => {
   const isChallenge = () => /just a moment|attention required/i.test(document.title)
   if (await page.evaluate(isChallenge)) {
     console.log('Cloudflare challenge: solve it in the browser window…')
@@ -42,80 +49,77 @@ async function waitForCloudflare(page) {
   }
 }
 
-let translations = allTranslations
-if (process.argv.length > 2) {
-  const tk = process.argv.slice(2)
-  translations = Object.fromEntries(Object.entries(allTranslations).filter((e) => tk.includes(e[1])))
+const textOf = (handle) => handle?.evaluate((el) => el.textContent)
+
+const login = async (page) => {
+  await page.goto(LOGIN_PAGE, { waitUntil: 'networkidle2' })
+  await waitForCloudflare(page)
+  await sleep(2_000)
+
+  const consent = await page.$('#truste-consent-button')
+  if (consent) {
+    await consent.click()
+    await sleep(4_000)
+  }
+
+  const widget = await page.$('#gauth-widget-frame-gauth-widget')
+  if (!widget) return // already authenticated
+
+  const frame = await widget.contentFrame()
+  await frame.type('#username', config.username)
+  await frame.type('#password', config.password)
+  await Promise.all([page.waitForNavigation(), frame.click('#login-btn-signin')])
+  await waitForCloudflare(page)
 }
 
-const loginPage = 'https://apps.garmin.com/login';
-
-(async () => {
-  const browser = await startChrome()
-  const page = await browser.newPage()
-  page.setDefaultNavigationTimeout(PAGE_TIMEOUT_S * 1000)
-  await page.goto(loginPage, {waitUntil: 'networkidle2'})
+// Returns true if the translation was published, false if it was skipped or failed.
+const publish = async (page, uuid, code) => {
+  const { dev, version } = config
+  await page.goto(`https://apps.garmin.com/en-US/developer/${dev}/apps/${uuid}/update`, { waitUntil: 'networkidle2' })
   await waitForCloudflare(page)
 
-  await new Promise(r => setTimeout(r, 2 * 1000))
-  const consentHandle = await page.$('#truste-consent-button')
-  if (consentHandle) {
-    await page.click('#truste-consent-button')
-    await new Promise(r => setTimeout(r, 4 * 1000))
+  const versionText = await textOf(await page.$('::-p-xpath(//span[contains(text(), "Latest app version: ")])'))
+  if (versionText?.match(/: ([\d.]+)/)?.[1] === version) {
+    console.log(`Skipping ${code} ${versionText}`)
+    return false
   }
 
-  const elementHandle = await page.$('#gauth-widget-frame-gauth-widget')
-  if (elementHandle) { // else assume we're authenticated
-    const frame = await elementHandle.contentFrame()
-    await frame.type('#username', config.username)
-    await frame.type('#password', config.password)
-    await Promise.all([page.waitForNavigation(), frame.click('#login-btn-signin')])
-    await waitForCloudflare(page)
-  }
+  const input = await page.$('input[name=file]')
+  await input.uploadFile(`./releases/AboutTime-${code}.iq`)
+  await sleep(1_000)
+  await page.type('#app-version', version)
+  await Promise.all([page.waitForNavigation(), page.click('button[name="submit"]')])
+  await waitForCloudflare(page)
 
-  let counter = 0
-  for (uuid in translations) {
+  if (await page.$('.text-success')) {
+    console.log(`Published version ${version} of ${code}`)
+    return true
+  }
+  console.warn(`Error publishing v. ${version} of ${code}`)
+  const alert = await textOf(await page.$('.alert-danger'))
+  if (alert) console.log(alert)
+  return false
+}
+
+const codes = process.argv.slice(2)
+const translations = Object.entries(allTranslations)
+  .filter(([, code]) => codes.length === 0 || codes.includes(code))
+
+const browser = await startChrome()
+try {
+  const page = await browser.newPage()
+  page.setDefaultNavigationTimeout(PAGE_TIMEOUT_S * 1_000)
+  await login(page)
+
+  let count = 0
+  for (const [uuid, code] of translations) {
     try {
-      const url = `https://apps.garmin.com/en-US/developer/${config.dev}/apps/${uuid}/update`
-      await page.goto(url, {waitUntil: 'networkidle2'})
-      await waitForCloudflare(page)
-
-      // page.$x was removed in Puppeteer 22
-      const versionElement = await page.$('::-p-xpath(//span[contains(text(), "Latest app version: ")])')
-      const versionText = versionElement && await page.evaluate(el => el.textContent, versionElement)
-      if (versionText) {
-        const match = versionText.match(/: ([\d\.]+)/)
-        if (match[1] == config.version) {
-          console.log(`Skipping ${translations[uuid]} ${versionText}`)
-          continue;
-        }
-      }
-      const input = await page.$('input[name=file]')
-      await input.uploadFile(`./releases/AboutTime-${translations[uuid]}.iq`)
-      await new Promise(r => setTimeout(r, 1 * 1000))
-      await page.type('#app-version', config.version)
-      await Promise.all([page.waitForNavigation(), page.click('button[name="submit"]')])
-      await waitForCloudflare(page)
-
-      const successtHandle = await page.$('.text-success')
-      if (successtHandle) {
-        console.log(`Published version ${config.version} of ${translations[uuid]}`)
-        ++counter
-      }
-      else {
-        console.warn(`Error publishing v. ${config.version} of ${translations[uuid]}`)
-        const alertHandle = await page.$('.alert-danger')
-        if (alertHandle) {
-          let value = await page.evaluate(el => el.textContent, alertHandle)
-          console.log(value)
-        }
-      }
-    }
-    catch(e) {
-      console.error(`Error publishing v. ${config.version} of ${translations[uuid]}`)
-      throw new Error(e)
+      if (await publish(page, uuid, code)) count++
+    } catch (e) {
+      throw new Error(`Error publishing v. ${config.version} of ${code}`, { cause: e })
     }
   }
-  console.log(`Published ${counter} translation${counter != 1 ? 's' : ''}.`)
-  await browser.close();
-})()
+  console.log(`Published ${count} translation${count === 1 ? '' : 's'}.`)
+} finally {
+  await browser.close()
+}
