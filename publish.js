@@ -1,8 +1,11 @@
 // Publishes the built translations to the Connect IQ store.
 //
-//   node publish.js [code...]   (no codes: all translations)
+//   node publish.js [--dry-run] [code...]   (no codes: all translations)
+//
+// --dry-run  opens each update page and fills it in, but does not submit.
 
 import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -11,7 +14,7 @@ import config from './config.js'
 import allTranslations from './translations.json' with { type: 'json' }
 
 const PAGE_TIMEOUT_S = 120
-const LOGIN_PAGE = 'https://apps.garmin.com/login'
+const STORE = 'https://apps.garmin.com'
 
 // Use the real, installed Chrome (not Puppeteer's Chrome for Testing) with a
 // persistent profile, and attach over the DevTools port instead of launching
@@ -49,77 +52,121 @@ const waitForCloudflare = async (page) => {
   }
 }
 
-const textOf = (handle) => handle?.evaluate((el) => el.textContent)
-
-const login = async (page) => {
-  await page.goto(LOGIN_PAGE, { waitUntil: 'networkidle2' })
-  await waitForCloudflare(page)
-  await sleep(2_000)
-
-  const consent = await page.$('#truste-consent-button')
-  if (consent) {
-    await consent.click()
-    await sleep(4_000)
+// The store redirects to the Garmin SSO page when not signed in. Fill in the
+// credentials if the form looks familiar; otherwise (or with MFA, captcha etc.)
+// the user finishes the sign-in by hand. Either way, wait until we're back.
+const signInIfNeeded = async (page) => {
+  if (page.url().startsWith(STORE)) return
+  console.log('Signing in…')
+  const USER = '#email, input[type=email], input[name=username]'
+  const PASSWORD = '#password, input[type=password]'
+  if (await page.$(USER) && await page.$(PASSWORD)) {
+    // fill() replaces what is there; Chrome may have autofilled the saved login
+    await page.locator(USER).fill(config.username)
+    await page.locator(PASSWORD).fill(config.password)
+    await page.click('button[type=submit]').catch(() => {})
+  } else {
+    console.log('Finish signing in in the browser window…')
   }
-
-  const widget = await page.$('#gauth-widget-frame-gauth-widget')
-  if (!widget) return // already authenticated
-
-  const frame = await widget.contentFrame()
-  await frame.type('#username', config.username)
-  await frame.type('#password', config.password)
-  await Promise.all([page.waitForNavigation(), frame.click('#login-btn-signin')])
+  while (!page.url().startsWith(STORE)) {
+    const rejected = await page.evaluate(() => /invalid sign in/i.test(document.body?.innerText ?? '')).catch(() => false)
+    if (rejected) throw new Error('Garmin rejected the username or password in config.js')
+    await sleep(500)
+  }
+  await page.waitForNetworkIdle().catch(() => {})
   await waitForCloudflare(page)
 }
 
-// Returns true if the translation was published, false if it was skipped or failed.
-const publish = async (page, uuid, code) => {
-  const { dev, version } = config
-  await page.goto(`https://apps.garmin.com/en-US/developer/${dev}/apps/${uuid}/update`, { waitUntil: 'networkidle2' })
-  await waitForCloudflare(page)
+const acceptCookies = async (page) => {
+  const consent = await page.$('#truste-consent-button')
+  if (await consent?.isVisible()) await consent.click()
+}
 
-  const versionText = await textOf(await page.$('::-p-xpath(//span[contains(text(), "Latest app version: ")])'))
-  if (versionText?.match(/: ([\d.]+)/)?.[1] === version) {
-    console.log(`Skipping ${code} ${versionText}`)
+const openUpdatePage = async (page, uuid) => {
+  await page.goto(`${STORE}/en-US/developer/${config.dev}/apps/${uuid}/update`, { waitUntil: 'networkidle2' })
+  await waitForCloudflare(page)
+  await signInIfNeeded(page)
+  await acceptCookies(page)
+  await page.waitForSelector('#app-version')
+}
+
+const latestVersion = (page) =>
+  page.evaluate(() => document.body.innerText.match(/Latest app version: ([\d.]+)/)?.[1])
+
+// Visible messages after submitting, for reporting a failure.
+const messages = (page) => page.evaluate(() =>
+  [...document.querySelectorAll('[role=alert], [role=status], [class*=error], [class*=success], [class*=alert], [class*=toast]')]
+    .map((e) => e.innerText.trim()).filter(Boolean))
+
+// Returns true if the translation was published, false if it was skipped or failed.
+const publish = async (page, uuid, code, dryRun) => {
+  const { version } = config
+  const file = `./releases/AboutTime-${code}.iq`
+  if (!existsSync(file)) throw new Error(`${file} not found`)
+
+  await openUpdatePage(page, uuid)
+  const latest = await latestVersion(page)
+  if (latest === version) {
+    console.log(`Skipping ${code}: version ${latest} is already published`)
     return false
   }
 
-  const input = await page.$('input[name=file]')
-  await input.uploadFile(`./releases/AboutTime-${code}.iq`)
-  await sleep(1_000)
+  const input = await page.waitForSelector('input[type=file]')
+  await input.uploadFile(file)
   await page.type('#app-version', version)
-  await Promise.all([page.waitForNavigation(), page.click('button[name="submit"]')])
-  await waitForCloudflare(page)
+  const submit = await page.waitForSelector('::-p-xpath(//button[normalize-space()="Upload and publish"])')
+  await page.waitForFunction((b) => !b.disabled, {}, submit)
+  if (dryRun) {
+    console.log(`Dry run: ${code} filled in (latest published: ${latest ?? 'unknown'}), not submitted`)
+    return false
+  }
 
-  if (await page.$('.text-success')) {
+  await submit.click()
+  // After the upload the page shows the verified file's details ("Status: Verified")
+  // or an error message.
+  await page.waitForFunction(
+    () => /Status:/.test(document.body.innerText) ||
+      document.querySelector('[role=alert], [class*=error], [class*=danger]'),
+    { timeout: PAGE_TIMEOUT_S * 1_000, polling: 500 })
+  await page.waitForNetworkIdle().catch(() => {})
+  const shown = await messages(page)
+
+  // The store's latest version is what counts.
+  await openUpdatePage(page, uuid)
+  if (await latestVersion(page) === version) {
     console.log(`Published version ${version} of ${code}`)
     return true
   }
-  console.warn(`Error publishing v. ${version} of ${code}`)
-  const alert = await textOf(await page.$('.alert-danger'))
-  if (alert) console.log(alert)
+  console.warn(`Error publishing v. ${version} of ${code}${shown.length ? `:\n${shown.join('\n')}` : ''}`)
   return false
 }
 
-const codes = process.argv.slice(2)
+const args = process.argv.slice(2)
+const dryRun = args.includes('--dry-run')
+const codes = args.filter((a) => !a.startsWith('--'))
 const translations = Object.entries(allTranslations)
   .filter(([, code]) => codes.length === 0 || codes.includes(code))
 
 const browser = await startChrome()
 try {
   const page = await browser.newPage()
-  page.setDefaultNavigationTimeout(PAGE_TIMEOUT_S * 1_000)
-  await login(page)
+  page.setDefaultTimeout(PAGE_TIMEOUT_S * 1_000)
+  page.on('dialog', (dialog) => dialog.accept()) // e.g. "leave this page?" after a dry run
 
   let count = 0
   for (const [uuid, code] of translations) {
     try {
-      if (await publish(page, uuid, code)) count++
+      if (await publish(page, uuid, code, dryRun)) count++
     } catch (e) {
-      throw new Error(`Error publishing v. ${config.version} of ${code}`, { cause: e })
+      throw new Error(`Error publishing v. ${config.version} of ${code} (at ${page.url()})`, { cause: e })
     }
   }
   console.log(`Published ${count} translation${count === 1 ? '' : 's'}.`)
-} finally {
-  await browser.close()
+  if (dryRun) await browser.disconnect() // leave the filled-in form visible
+  else await browser.close()
+} catch (e) {
+  // Leave Chrome open on the failing page so it can be inspected.
+  await browser.disconnect()
+  console.error(`Chrome left open (DevTools port ${DEBUG_PORT}) on the page that failed.`)
+  throw e
 }
