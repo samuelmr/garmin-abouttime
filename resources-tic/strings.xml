@@ -12,7 +12,6 @@
   <string id="min45">	$2$	mén un quart</string>
   <string id="min50">	$2$	mén dés</string>
   <string id="min55">	$2$	mén cinch</string>
-  <string id="noon">mezdí</string>
   <string id="hour1">la vüna</string>
   <string id="hour2">i dó</string>
   <string id="hour3">i tré</string>
@@ -24,6 +23,7 @@
   <string id="hour9">i nöf</string>
   <string id="hour10">i dés</string>
   <string id="hour11">i vündas</string>
+  <string id="noon">mezdí</string>
   <string id="hour13">la vüna</string>
   <string id="hour14">i dó</string>
   <string id="hour15">i tré</string>

@@ -12,7 +12,6 @@
   <string id="min45">okolo	štvrť do	$2$</string>
   <string id="min50">niečo	do	$2$</string>
   <string id="min55">kúsok	do	$2$</string>
-  <string id="noon">dvanástej</string>
   <string id="hour1">jednej</string>
   <string id="hour2">druhej</string>
   <string id="hour3">tretej</string>
@@ -24,6 +23,7 @@
   <string id="hour9">deviatej</string>
   <string id="hour10">desiatej</string>
   <string id="hour11">jedenástej</string>
+  <string id="noon">dvanástej</string>
   <string id="hour13">jednej</string>
   <string id="hour14">druhej</string>
   <string id="hour15">tretej</string>

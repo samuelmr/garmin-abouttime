@@ -12,7 +12,6 @@
   <string id="min45">viedel	vur	$2$</string>
   <string id="min50">tiën	vur	$2$</string>
   <string id="min55">vunnef	vur	$2$</string>
-  <string id="noon">twellef</string>
   <string id="hour1">ee</string>
   <string id="hour2">twej</string>
   <string id="hour3">dri'j</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nung</string>
   <string id="hour10">tiën</string>
   <string id="hour11">illef</string>
+  <string id="noon">twellef</string>
   <string id="hour13">ee</string>
   <string id="hour14">twej</string>
   <string id="hour15">dri'j</string>

@@ -12,7 +12,6 @@
   <string id="min45">verdell	vor	$2$</string>
   <string id="min50">zehn	vor	$2$</string>
   <string id="min55">kurz	vor	$2$</string>
-  <string id="noon">zwölf</string>
   <string id="hour1">enns</string>
   <string id="hour2">zwee</string>
   <string id="hour3">drei</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nein</string>
   <string id="hour10">zehn</string>
   <string id="hour11">ölf</string>
+  <string id="noon">zwölf</string>
   <string id="hour13">enns</string>
   <string id="hour14">zwee</string>
   <string id="hour15">drei</string>

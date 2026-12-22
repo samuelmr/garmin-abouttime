@@ -12,7 +12,6 @@
   <string id="min45">viertel	vor	$2$</string>
   <string id="min50">zechä	vor	$2$</string>
   <string id="min55">füf	vor	$2$</string>
-  <string id="noon">zwölfi</string>
   <string id="hour1">eis</string>
   <string id="hour2">zwei</string>
   <string id="hour3">drü</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nüni</string>
   <string id="hour10">zechni</string>
   <string id="hour11">ölfi</string>
+  <string id="noon">zwölfi</string>
   <string id="hour13">eis</string>
   <string id="hour14">zwei</string>
   <string id="hour15">drü</string>

@@ -12,7 +12,6 @@
   <string id="min45">רבע ל-	$2$	</string>
   <string id="min50">בסביבות	עשרה ל-	$2$</string>
   <string id="min55">אוטוטו	$2$	</string>
-  <string id="noon">שתיים עשרה</string>
   <string id="hour1">אחת</string>
   <string id="hour2">שתיים</string>
   <string id="hour3">שלוש</string>
@@ -24,6 +23,7 @@
   <string id="hour9">תשע</string>
   <string id="hour10">עשר</string>
   <string id="hour11">אחת עשרה</string>
+  <string id="noon">שתיים עשרה</string>
   <string id="hour13">אחת</string>
   <string id="hour14">שתיים</string>
   <string id="hour15">שלוש</string>

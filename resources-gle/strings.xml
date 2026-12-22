@@ -12,7 +12,6 @@
   <string id="min45">ceathrú	chun a	$2$</string>
   <string id="min50">deich	chun a	$2$</string>
   <string id="min55">beagnach	$2$	a chlog</string>
-  <string id="noon">dó dhéag</string>
   <string id="hour1">haon</string>
   <string id="hour2">dó</string>
   <string id="hour3">trí</string>
@@ -24,6 +23,7 @@
   <string id="hour9">naoi</string>
   <string id="hour10">deich</string>
   <string id="hour11">haon déag</string>
+  <string id="noon">dó dhéag</string>
   <string id="hour13">haon</string>
   <string id="hour14">dó</string>
   <string id="hour15">trí</string>

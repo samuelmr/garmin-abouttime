@@ -12,7 +12,6 @@
   <string id="min45">再十五分	就	$2$了</string>
   <string id="min50">再十分	就	$2$了</string>
   <string id="min55">	快要	$2$了</string>
-  <string id="noon">十二點</string>
   <string id="hour1">一點</string>
   <string id="hour2">二點</string>
   <string id="hour3">三點</string>
@@ -24,6 +23,7 @@
   <string id="hour9">九點</string>
   <string id="hour10">十點</string>
   <string id="hour11">十一點</string>
+  <string id="noon">十二點</string>
   <string id="hour13">一點</string>
   <string id="hour14">二點</string>
   <string id="hour15">三點</string>

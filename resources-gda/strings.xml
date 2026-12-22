@@ -12,7 +12,6 @@
   <string id="min45">en quart a	$2$	</string>
   <string id="min50">dés a	$2$	</string>
   <string id="min55">sik a	$2$ </string>
-  <string id="noon">mezdì</string>
   <string id="hour1">l'öna</string>
   <string id="hour2">le dòe</string>
   <string id="hour3">le trèé</string>
@@ -24,6 +23,7 @@
   <string id="hour9">le nöf</string>
   <string id="hour10">le des</string>
   <string id="hour11">le undés</string>
+  <string id="noon">mezdì</string>
   <string id="hour13">l'öna</string>
   <string id="hour14">le dòe</string>
   <string id="hour15">le trèé</string>

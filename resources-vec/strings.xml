@@ -12,7 +12,6 @@
   <string id="min45">manca un cuarto a	$2$	</string>
   <string id="min50">manca dieze a	$2$	</string>
   <string id="min55">scuazi	$2$	</string>
-  <string id="noon">mezodì</string>
   <string id="hour1">un boto</string>
   <string id="hour2">do boti</string>
   <string id="hour3">tre boti</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nove boti</string>
   <string id="hour10">dieze boti</string>
   <string id="hour11">ùndeze boti</string>
+  <string id="noon">mezodì</string>
   <string id="hour13">un boto</string>
   <string id="hour14">do boti</string>
   <string id="hour15">tre boti</string>

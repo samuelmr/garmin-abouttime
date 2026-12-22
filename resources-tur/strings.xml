@@ -12,7 +12,6 @@
   <string id="min45">$2$	çeyrek	var</string>
   <string id="min50">$2$	on	var</string>
   <string id="min55">$2$	beş	var</string>
-  <string id="noon">on iki</string>
   <string id="hour1">bir</string>
   <string id="hour2">iki</string>
   <string id="hour3">üç</string>
@@ -24,6 +23,7 @@
   <string id="hour9">dokuz</string>
   <string id="hour10">on</string>
   <string id="hour11">on bir</string>
+  <string id="noon">on iki</string>
   <string id="hour13">bir</string>
   <string id="hour14">iki</string>
   <string id="hour15">üç</string>

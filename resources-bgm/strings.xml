@@ -12,7 +12,6 @@
   <string id="min45">	$2$	meno u Quart</string>
   <string id="min50">	$2$	meno dieci</string>
   <string id="min55">	quasi	meno sic</string>
-  <string id="noon">mesde</string>
   <string id="hour1">l'una</string>
   <string id="hour2">i do</string>
   <string id="hour3">i tre</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nuf</string>
   <string id="hour10">i des</string>
   <string id="hour11">i undes</string>
+  <string id="noon">mesde</string>
   <string id="hour13">l'una</string>
   <string id="hour14">i do</string>
   <string id="hour15">i tre</string>

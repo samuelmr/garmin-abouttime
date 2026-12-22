@@ -12,7 +12,6 @@
   <string id="min45">un quarto 	$2$	</string>
   <string id="min50">dieci 	$2$	</string>
   <string id="min55">	quasi	$2$</string>
-  <string id="noon">mezzogiorno</string>
   <string id="hour1">i'tocco</string>
   <string id="hour2">le due</string>
   <string id="hour3">le tre</string>
@@ -24,6 +23,7 @@
   <string id="hour9">le nove</string>
   <string id="hour10">le dieci</string>
   <string id="hour11">l'undici</string>
+  <string id="noon">mezzogiorno</string>
   <string id="hour13">i'tocco</string>
   <string id="hour14">le due</string>
   <string id="hour15">le tre</string>

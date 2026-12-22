@@ -12,7 +12,6 @@
   <string id="min45">kertier	foar	$2$en</string>
   <string id="min50">tsien	foar	$2$en</string>
   <string id="min55">hast	$2$	oere</string>
-  <string id="noon">tolve</string>
   <string id="hour1">ien</string>
   <string id="hour2">twa</string>
   <string id="hour3">trije</string>
@@ -24,6 +23,7 @@
   <string id="hour9">njoggen</string>
   <string id="hour10">tsien</string>
   <string id="hour11">alve</string>
+  <string id="noon">tolve</string>
   <string id="hour13">ien</string>
   <string id="hour14">twa</string>
   <string id="hour15">trije</string>

@@ -12,7 +12,6 @@
   <string id="min45">viaschtl	vor	$2$</string>
   <string id="min50">zehn	vor	$2$</string>
   <string id="min55">eh glei		$2$</string>
-  <string id="noon">zwöfi Mittog</string>
   <string id="hour1">oas</string>
   <string id="hour2">zwoa</string>
   <string id="hour3">drei</string>
@@ -24,6 +23,7 @@
   <string id="hour9">neini</string>
   <string id="hour10">zehni</string>
   <string id="hour11">öfi</string>
+  <string id="noon">zwöfi Mittog</string>
   <string id="hour13">oas</string>
   <string id="hour14">zwoa</string>
   <string id="hour15">drei</string>

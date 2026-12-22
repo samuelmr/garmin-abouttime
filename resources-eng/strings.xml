@@ -12,7 +12,6 @@
   <string id="min45">quarter	to	$2$</string>
   <string id="min50">ten	to	$2$</string>
   <string id="min55">almost	$2$	o'clock</string>
-  <string id="noon">twelve</string>
   <string id="hour1">one</string>
   <string id="hour2">two</string>
   <string id="hour3">three</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nine</string>
   <string id="hour10">ten</string>
   <string id="hour11">eleven</string>
+  <string id="noon">twelve</string>
   <string id="hour13">one</string>
   <string id="hour14">two</string>
   <string id="hour15">three</string>

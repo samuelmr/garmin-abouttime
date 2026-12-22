@@ -12,7 +12,6 @@
   <string id="min45">quinze	para	$2$</string>
   <string id="min50">dez	para	$2$</string>
   <string id="min55">quase	$2$	em ponto</string>
-  <string id="noon">meio-dia</string>
   <string id="hour1">uma</string>
   <string id="hour2">duas</string>
   <string id="hour3">três</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nove</string>
   <string id="hour10">dez</string>
   <string id="hour11">onze</string>
+  <string id="noon">meio-dia</string>
   <string id="hour13">uma</string>
   <string id="hour14">duas</string>
   <string id="hour15">três</string>

@@ -12,7 +12,6 @@
   <string id="min45">veedel	vür	$2$</string>
   <string id="min50">zehn	vür	$2$</string>
   <string id="min55">koot	vür	$2$</string>
-  <string id="noon">zwöllef</string>
   <string id="hour1">eins</string>
   <string id="hour2">zwei</string>
   <string id="hour3">drei</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nüng</string>
   <string id="hour10">zehn</string>
   <string id="hour11">ellef</string>
+  <string id="noon">zwöllef</string>
   <string id="hour13">eins</string>
   <string id="hour14">zwei</string>
   <string id="hour15">drei</string>

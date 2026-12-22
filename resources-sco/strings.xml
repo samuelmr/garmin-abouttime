@@ -12,7 +12,6 @@
   <string id="min45">a quarter	tae	$2$</string>
   <string id="min50">ten	tae	$2$</string>
   <string id="min55">awmaist	$2$	</string>
-  <string id="noon">twalhoures</string>
   <string id="hour1">wan</string>
   <string id="hour2">twa</string>
   <string id="hour3">three</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nine</string>
   <string id="hour10">ten</string>
   <string id="hour11">eleeven</string>
+  <string id="noon">twalhoures</string>
   <string id="hour13">wan</string>
   <string id="hour14">twa</string>
   <string id="hour15">three</string>

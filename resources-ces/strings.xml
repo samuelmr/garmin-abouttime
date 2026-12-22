@@ -12,7 +12,6 @@
   <string id="min45">$1$	pětačtyřicet	minut</string>
   <string id="min50">$1$	a padesát	minut</string>
   <string id="min55">$1$	pětapadesát	minut</string>
-  <string id="noon">poledne</string>
   <string id="hour1">jedna hodina</string>
   <string id="hour2">dvě hodiny</string>
   <string id="hour3">tři hodiny</string>
@@ -24,6 +23,7 @@
   <string id="hour9">devět hodin</string>
   <string id="hour10">deset hodin</string>
   <string id="hour11">jedenáct hodin</string>
+  <string id="noon">poledne</string>
   <string id="hour13">jedna hodina</string>
   <string id="hour14">dvě hodiny</string>
   <string id="hour15">tři hodiny</string>

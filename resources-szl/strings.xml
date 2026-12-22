@@ -12,7 +12,6 @@
   <string id="min45">klupło	trzi sztwierci do	$2$</string>
   <string id="min50">dwa ziorka	do	$2$</string>
   <string id="min55">ociupinka	do	$2$</string>
-  <string id="noon">dwanostej</string>
   <string id="hour1">jednej</string>
   <string id="hour2">drugij</string>
   <string id="hour3">trzecij</string>
@@ -24,6 +23,7 @@
   <string id="hour9">dziewiōntej</string>
   <string id="hour10">dziesiōntej</string>
   <string id="hour11">jedynostej</string>
+  <string id="noon">dwanostej</string>
   <string id="hour13">jednej</string>
   <string id="hour14">drugij</string>
   <string id="hour15">trzecij</string>

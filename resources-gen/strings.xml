@@ -12,7 +12,6 @@
   <string id="min45">$2$	moins	le quart</string>
   <string id="min50">$2$	moins	dix</string>
   <string id="min55">bientôt 	$2$	</string>
-  <string id="noon">midi</string>
   <string id="hour1">une heure</string>
   <string id="hour2">deux heures</string>
   <string id="hour3">trois heures</string>
@@ -24,6 +23,7 @@
   <string id="hour9">neuf heures</string>
   <string id="hour10">dix heures</string>
   <string id="hour11">onze heures</string>
+  <string id="noon">midi</string>
   <string id="hour13">une heure</string>
   <string id="hour14">deux heures</string>
   <string id="hour15">trois heures</string>

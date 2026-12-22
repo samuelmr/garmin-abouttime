@@ -12,7 +12,6 @@
   <string id="min45">n'quarto	a	$2$</string>
   <string id="min50">$2$	men'diece	</string>
   <string id="min55">$2$	men'cinque	</string>
-  <string id="noon">mez'giorno</string>
   <string id="hour1">le una</string>
   <string id="hour2">le do</string>
   <string id="hour3">le tre</string>
@@ -24,6 +23,7 @@
   <string id="hour9">le nove</string>
   <string id="hour10">le diece</string>
   <string id="hour11">le undice</string>
+  <string id="noon">mez'giorno</string>
   <string id="hour13">le una</string>
   <string id="hour14">le do</string>
   <string id="hour15">le tre</string>

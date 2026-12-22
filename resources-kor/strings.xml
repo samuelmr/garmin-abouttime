@@ -12,7 +12,6 @@
   <string id="min45">	$1$시사십오	</string>
   <string id="min50">	$1$시오십	</string>
   <string id="min55">	$1$시오십오	</string>
-  <string id="noon">열둘</string>
   <string id="hour1">하나</string>
   <string id="hour2">둘</string>
   <string id="hour3">셋</string>
@@ -24,6 +23,7 @@
   <string id="hour9">아홉</string>
   <string id="hour10">열</string>
   <string id="hour11">열하나</string>
+  <string id="noon">열둘</string>
   <string id="hour13">하나</string>
   <string id="hour14">둘</string>
   <string id="hour15">셋</string>

@@ -12,7 +12,6 @@
   <string id="min45">פֿערטל	פֿאַר	$2$</string>
   <string id="min50">עס איז	צען פֿאַר	$2$</string>
   <string id="min55">פֿינעף	פֿאַר	$2$</string>
-  <string id="noon">צוועלף</string>
   <string id="hour1">איינס</string>
   <string id="hour2">צוויי</string>
   <string id="hour3">דרײַ</string>
@@ -24,6 +23,7 @@
   <string id="hour9">נײַנ</string>
   <string id="hour10">צען</string>
   <string id="hour11">עלף</string>
+  <string id="noon">צוועלף</string>
   <string id="hour13">איינס</string>
   <string id="hour14">צוויי</string>
   <string id="hour15">דרײַ</string>

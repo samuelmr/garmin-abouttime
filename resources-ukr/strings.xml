@@ -12,7 +12,6 @@
   <string id="min45">За	чверть	$2$</string>
   <string id="min50">За	десять	$2$</string>
   <string id="min55">за 	п'ять	$2$</string>
-  <string id="noon">дванадцятій</string>
   <string id="hour1">першій</string>
   <string id="hour2">другій</string>
   <string id="hour3">третій</string>
@@ -24,6 +23,7 @@
   <string id="hour9">дев'ятій</string>
   <string id="hour10">десятій</string>
   <string id="hour11">одинадцятій</string>
+  <string id="noon">дванадцятій</string>
   <string id="hour13">першій</string>
   <string id="hour14">другій</string>
   <string id="hour15">третій</string>

@@ -12,7 +12,6 @@
   <string id="min45">$2$	fără	un sfert</string>
   <string id="min50">$2$	fără	zece</string>
   <string id="min55">aproape	$2$	ceasuri</string>
-  <string id="noon">doișpe</string>
   <string id="hour1">unu</string>
   <string id="hour2">două</string>
   <string id="hour3">trei</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nouă</string>
   <string id="hour10">zece</string>
   <string id="hour11">unșpe</string>
+  <string id="noon">doișpe</string>
   <string id="hour13">unu</string>
   <string id="hour14">două</string>
   <string id="hour15">trei</string>

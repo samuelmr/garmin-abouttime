@@ -12,7 +12,6 @@
   <string id="min45">	$2$	meno n quàrt</string>
   <string id="min50">	$2$	meno dès</string>
   <string id="min55">	quase	$2$</string>
-  <string id="noon">mezdè</string>
   <string id="hour1">mbòt</string>
   <string id="hour2">le dò</string>
   <string id="hour3">le tre</string>
@@ -24,6 +23,7 @@
   <string id="hour9">le nóf</string>
   <string id="hour10">le des</string>
   <string id="hour11">le òndés</string>
+  <string id="noon">mezdè</string>
   <string id="hour13">mbòt</string>
   <string id="hour14">le dò</string>
   <string id="hour15">le tre</string>

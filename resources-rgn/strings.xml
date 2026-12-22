@@ -12,7 +12,6 @@
   <string id="min45">	$2$	mãnc un cvêrt</string>
   <string id="min50">	$2$	mãnc dés</string>
   <string id="min55">	guasi	$2$</string>
-  <string id="noon">meẓdé</string>
   <string id="hour1">l'una</string>
   <string id="hour2">al dò</string>
   <string id="hour3">al tré</string>
@@ -24,6 +23,7 @@
   <string id="hour9">al nóv</string>
   <string id="hour10">al déṣ</string>
   <string id="hour11">agl ŏnǵ</string>
+  <string id="noon">meẓdé</string>
   <string id="hour13">l'una</string>
   <string id="hour14">al dò</string>
   <string id="hour15">al tré</string>

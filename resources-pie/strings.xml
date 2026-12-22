@@ -12,7 +12,6 @@
   <string id="min45">A l’é	un quart a	$2$</string>
   <string id="min50">A l’é	des minute a	$2$</string>
   <string id="min55">A l’é	sinch minute a	$2$</string>
-  <string id="noon">mesdì</string>
   <string id="hour1">un bòt</string>
   <string id="hour2">doi bòt</string>
   <string id="hour3">tre bòt</string>
@@ -24,6 +23,7 @@
   <string id="hour9">neuv ore</string>
   <string id="hour10">des ore</string>
   <string id="hour11">óndes ore</string>
+  <string id="noon">mesdì</string>
   <string id="hour13">un bòt</string>
   <string id="hour14">doi bòt</string>
   <string id="hour15">tre bòt</string>

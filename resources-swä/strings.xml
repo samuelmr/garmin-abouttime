@@ -12,7 +12,6 @@
   <string id="min45">dreifirddl	$2$	</string>
   <string id="min50">zea	vor	$2$</string>
   <string id="min55">kuuz	vor	$2$</string>
-  <string id="noon">zwelfe</string>
   <string id="hour1">oise</string>
   <string id="hour2">zwoie</string>
   <string id="hour3">dreie</string>
@@ -24,6 +23,7 @@
   <string id="hour9">noine</string>
   <string id="hour10">zene</string>
   <string id="hour11">elfe</string>
+  <string id="noon">zwelfe</string>
   <string id="hour13">oise</string>
   <string id="hour14">zwoie</string>
   <string id="hour15">dreie</string>

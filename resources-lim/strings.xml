@@ -12,7 +12,6 @@
   <string id="min45">kwart	vuuer	$2$</string>
   <string id="min50">tieën	vuuer	$2$</string>
   <string id="min55">vief	vuuer	$2$</string>
-  <string id="noon">twelf </string>
   <string id="hour1">ein</string>
   <string id="hour2">twieë</string>
   <string id="hour3">drie</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nege</string>
   <string id="hour10">tieën</string>
   <string id="hour11">èlf</string>
+  <string id="noon">twelf </string>
   <string id="hour13">ein</string>
   <string id="hour14">twieë</string>
   <string id="hour15">drie</string>

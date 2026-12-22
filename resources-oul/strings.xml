@@ -12,7 +12,6 @@
   <string id="min45">varttia	vaille	$2$</string>
   <string id="min50">kymmentä	vaille	$2$</string>
   <string id="min55">	kohta	$2$</string>
-  <string id="noon">kakstoista</string>
   <string id="hour1">yks</string>
   <string id="hour2">kaks</string>
   <string id="hour3">kolome</string>
@@ -24,6 +23,7 @@
   <string id="hour9">yheksän</string>
   <string id="hour10">kymmene</string>
   <string id="hour11">ykstoista</string>
+  <string id="noon">kakstoista</string>
   <string id="hour13">yks</string>
   <string id="hour14">kaks</string>
   <string id="hour15">kolome</string>

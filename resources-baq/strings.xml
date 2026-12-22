@@ -12,7 +12,6 @@
   <string id="min45">$2$	laurden	gutti</string>
   <string id="min50">$2$	hamar	gutti</string>
   <string id="min55">ia-ia	$2$	</string>
-  <string id="noon">eguerdia</string>
   <string id="hour1">ordubata</string>
   <string id="hour2">ordubiak</string>
   <string id="hour3">hirurak</string>
@@ -24,6 +23,7 @@
   <string id="hour9">bederatziak</string>
   <string id="hour10">hamarrak</string>
   <string id="hour11">hamaikak</string>
+  <string id="noon">eguerdia</string>
   <string id="hour13">ordubata</string>
   <string id="hour14">ordubiak</string>
   <string id="hour15">hirurak</string>

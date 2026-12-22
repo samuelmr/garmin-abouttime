@@ -12,7 +12,6 @@
   <string id="min45">без	пятнадцати	$2$</string>
   <string id="min50">без	десяти	$2$</string>
   <string id="min55">	почти	$2$</string>
-  <string id="noon">полдень</string>
   <string id="hour1">час</string>
   <string id="hour2">два</string>
   <string id="hour3">три</string>
@@ -24,6 +23,7 @@
   <string id="hour9">девять</string>
   <string id="hour10">десять</string>
   <string id="hour11">одиннадцать</string>
+  <string id="noon">полдень</string>
   <string id="hour13">час</string>
   <string id="hour14">два</string>
   <string id="hour15">три</string>

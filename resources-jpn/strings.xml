@@ -12,7 +12,6 @@
   <string id="min45">$1$	四十五分	です。</string>
   <string id="min50">$1$	五十分	です。</string>
   <string id="min55">$1$	五十五分	です。</string>
-  <string id="noon">十二時</string>
   <string id="hour1">一時</string>
   <string id="hour2">二時</string>
   <string id="hour3">三時</string>
@@ -24,6 +23,7 @@
   <string id="hour9">九時</string>
   <string id="hour10">十時</string>
   <string id="hour11">十一時</string>
+  <string id="noon">十二時</string>
   <string id="hour13">一時</string>
   <string id="hour14">二時</string>
   <string id="hour15">三時</string>

@@ -12,7 +12,6 @@
   <string id="min45">draivärdl	$2$	</string>
   <string id="min50">zea	voe	$2$</string>
   <string id="min55">kourz	voe	$2$</string>
-  <string id="noon">zwölf</string>
   <string id="hour1">eens</string>
   <string id="hour2">zwaa</string>
   <string id="hour3">drai</string>
@@ -24,6 +23,7 @@
   <string id="hour9">neu</string>
   <string id="hour10">zea</string>
   <string id="hour11">elf</string>
+  <string id="noon">zwölf</string>
   <string id="hour13">eens</string>
   <string id="hour14">zwaa</string>
   <string id="hour15">drai</string>

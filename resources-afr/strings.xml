@@ -12,7 +12,6 @@
   <string id="min45">kwart	voor	$2$</string>
   <string id="min50">byna amper	$2$	uur</string>
   <string id="min55">byna	$2$	uur</string>
-  <string id="noon">twaalf</string>
   <string id="hour1">een</string>
   <string id="hour2">twee</string>
   <string id="hour3">drie</string>
@@ -24,6 +23,7 @@
   <string id="hour9">nege</string>
   <string id="hour10">tien</string>
   <string id="hour11">elf</string>
+  <string id="noon">twaalf</string>
   <string id="hour13">een</string>
   <string id="hour14">twee</string>
   <string id="hour15">drie</string>

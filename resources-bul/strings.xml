@@ -12,7 +12,6 @@
   <string id="min45">$2$	без	четвърт</string>
   <string id="min50">$2$	без	десет минути</string>
   <string id="min55">$2$	без	малко</string>
-  <string id="noon">обяд</string>
   <string id="hour1">един часа</string>
   <string id="hour2">два часа</string>
   <string id="hour3">три часа</string>
@@ -24,6 +23,7 @@
   <string id="hour9">девет часа</string>
   <string id="hour10">десет часа</string>
   <string id="hour11">единадесет часа</string>
+  <string id="noon">обяд</string>
   <string id="hour13">един часа</string>
   <string id="hour14">два часа</string>
   <string id="hour15">три часа</string>

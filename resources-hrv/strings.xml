@@ -12,7 +12,6 @@
   <string id="min45">$2$	manje 	kvarat</string>
   <string id="min50">$2$	manje	deset</string>
   <string id="min55">$2$	manje	pet</string>
-  <string id="noon">podne</string>
   <string id="hour1">jedna</string>
   <string id="hour2">dvi</string>
   <string id="hour3">tri</string>
@@ -24,6 +23,7 @@
   <string id="hour9">devet</string>
   <string id="hour10">deset</string>
   <string id="hour11">jedanaest</string>
+  <string id="noon">podne</string>
   <string id="hour13">jedna</string>
   <string id="hour14">dvi</string>
   <string id="hour15">tri</string>
