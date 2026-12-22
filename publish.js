@@ -85,12 +85,22 @@ const acceptCookies = async (page) => {
   if (await consent?.isVisible()) await consent.click()
 }
 
-const openUpdatePage = async (page, uuid) => {
-  await page.goto(`${STORE}/en-US/developer/${config.dev}/apps/${uuid}/update`, { waitUntil: 'networkidle2' })
-  await waitForCloudflare(page)
-  await signInIfNeeded(page)
-  await acceptCookies(page)
-  await page.waitForSelector('#app-version')
+// The page sometimes never finishes rendering (seen right after a publish);
+// loading it again helps.
+const openUpdatePage = async (page, uuid, attempts = 3) => {
+  for (let attempt = 1; ; attempt++) {
+    await page.goto(`${STORE}/en-US/developer/${config.dev}/apps/${uuid}/update`, { waitUntil: 'networkidle2' })
+    await waitForCloudflare(page)
+    await signInIfNeeded(page)
+    await acceptCookies(page)
+    try {
+      await page.waitForSelector('#app-version', { timeout: 30_000 })
+      return
+    } catch (e) {
+      if (attempt === attempts) throw e
+      console.log(`Update page did not load, trying again (${attempt}/${attempts - 1})…`)
+    }
+  }
 }
 
 const latestVersion = (page) =>
