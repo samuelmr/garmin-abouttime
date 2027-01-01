@@ -33,6 +33,12 @@ const startChrome = async () => {
     `--user-data-dir=${PROFILE_DIR}`, // Chrome 136+ refuses remote debugging on the default profile
     '--no-first-run',
     '--no-default-browser-check',
+    // Keep pages rendering while the window is in the background or covered
+    // (puppeteer.launch sets these too); otherwise the store's update page can
+    // stay unrendered after a long --delay.
+    '--disable-background-timer-throttling',
+    '--disable-backgrounding-occluded-windows',
+    '--disable-renderer-backgrounding',
   ], { stdio: 'ignore', detached: true }).unref()
 
   for (let i = 0; i < 50; i++) {
@@ -89,6 +95,7 @@ const acceptCookies = async (page) => {
 // loading it again helps.
 const openUpdatePage = async (page, uuid, attempts = 3) => {
   for (let attempt = 1; ; attempt++) {
+    await page.bringToFront()
     await page.goto(`${STORE}/en-US/developer/${config.dev}/apps/${uuid}/update`, { waitUntil: 'networkidle2' })
     await waitForCloudflare(page)
     await signInIfNeeded(page)
@@ -153,7 +160,12 @@ const publish = async (page, uuid, code, dryRun) => {
   const shown = await messages(page)
 
   // The store's latest version is what counts.
-  await openUpdatePage(page, uuid)
+  try {
+    await openUpdatePage(page, uuid)
+  } catch {
+    console.warn(`Submitted ${code}, but could not reload its update page to confirm. Check it in the store.`)
+    return false
+  }
   if (await latestVersion(page) === version) {
     console.log(`Published version ${version} of ${code}`)
     return true
