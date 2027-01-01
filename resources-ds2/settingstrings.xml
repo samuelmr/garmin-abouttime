@@ -8,7 +8,7 @@
   <string id="dateFormatDayMonth">31.12.</string>
   <string id="dateFormatMonthDaySlash">12/31</string>
   <string id="dateFormatDayMonthSlash">31/12</string>
-  <string id="distanceTitle">Zurückgelegte Strecke</string>
+  <string id="distanceTitle">zurückgelegte Strecke</string>
   <string id="stepsTitle">Schritte</string>
   <string id="stepGoalTitle">Schritte Ziel</string>
   <string id="timeTitle">Exact time</string>
